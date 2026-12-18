@@ -1,5 +1,14 @@
 import { Router } from "express";
 import { leadsRouter } from "./leads.js";
+import { dealsRouter, stagesRouter, convertRouter } from "./deals.js";
+import {
+  activitiesRouter,
+  attachmentsRouter,
+  companiesRouter,
+  contactsRouter,
+  tasksRouter,
+  usersRouter,
+} from "./crm.js";
 
 export const apiRouter = Router();
 
@@ -8,3 +17,12 @@ apiRouter.get("/ping", (_req, res) => {
 });
 
 apiRouter.use("/leads", leadsRouter);
+apiRouter.use("/leads", convertRouter); // /leads/:id/convert
+apiRouter.use("/stages", stagesRouter);
+apiRouter.use("/deals", dealsRouter);
+apiRouter.use("/contacts", contactsRouter);
+apiRouter.use("/companies", companiesRouter);
+apiRouter.use("/tasks", tasksRouter);
+apiRouter.use("/activities", activitiesRouter);
+apiRouter.use("/attachments", attachmentsRouter);
+apiRouter.use("/users", usersRouter);
