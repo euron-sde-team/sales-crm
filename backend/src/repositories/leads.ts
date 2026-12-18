@@ -39,7 +39,7 @@ export function makeDedupeKey(input: {
   if (email) return `email:${email}`;
   const phone = normalisePhone(input.phone);
   if (phone) return `phone:${phone}`;
-  const name = (input.name ?? "").trim().toLowerCase();
+  const name = (input.name ?? "").trim().toLowerCase().replace(/\s+/g, " ");
   return name ? `name:${name}` : null;
 }
 
