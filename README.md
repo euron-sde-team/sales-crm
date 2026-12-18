@@ -25,6 +25,52 @@ A lead-to-deal workspace for small and mid-sized businesses.
 
 ---
 
+## Screenshots
+
+### Dashboard
+
+KPI cards (total leads, new this month, conversion rate, pipeline value), leads by source, deals by stage, rep performance, and the recent activity feed.
+
+![Dashboard](docs/screenshots/01-dashboard.png)
+
+### Leads
+
+All captured leads with status badges (new / contacted / converted), source, and assignment.
+
+![Leads](docs/screenshots/02-leads.png)
+
+### Lead Detail & AI Assistant
+
+Full lead profile with the AI assistant (summarise, draft reply, next steps), notes, and the activity timeline.
+
+![Lead Detail](docs/screenshots/03-lead-detail.png)
+
+### Deals Pipeline
+
+Kanban-style pipeline board with configurable stages, per-stage value totals, and one-click stage movement (including Won / Lost).
+
+![Deals Pipeline](docs/screenshots/04-deals-pipeline.png)
+
+### Contacts
+
+Searchable contact directory auto-created from lead capture (company and contact upsert).
+
+![Contacts](docs/screenshots/05-contacts.png)
+
+### Companies
+
+Company grid with domain and industry, created automatically when leads arrive.
+
+![Companies](docs/screenshots/06-companies.png)
+
+### Tasks
+
+Task list with due dates, reminders, and one-click completion.
+
+![Tasks](docs/screenshots/07-tasks.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
