@@ -29,7 +29,7 @@ const USERS = [
  * Safe to run repeatedly: it skips when users already exist.
  */
 export async function seed(): Promise<string> {
-  const existing = await query("SELECT COUNT(*)::int AS n FROM users");
+  const existing = await query<{ n: number }>("SELECT COUNT(*)::int AS n FROM users");
   if (existing[0].n > 0) return "Database already seeded; nothing to do";
 
   return withTransaction(async (c: PoolClient) => {
