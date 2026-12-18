@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowLeft, ChevronRight, Mail, UserPlus } from "lucide-react";
 import { api, type Lead } from "../api";
 
 export function Leads() {
@@ -9,64 +10,90 @@ export function Leads() {
     api.listLeads().then((d) => setLeads(d.leads)).finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="text-gray-400 p-4">Loading leads...</div>;
+  if (loading) return <div className="text-slate-400 p-4 animate-pulse">Loading leads...</div>;
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-bold text-gray-800">Leads</h2>
+    <div className="max-w-6xl">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Leads</h2>
+          <p className="text-sm text-slate-500 mt-0.5">{leads.length} total</p>
+        </div>
         <button
-          onClick={() => window.location.hash = "#"}
-          className="text-sm text-indigo-600 hover:text-indigo-800"
+          onClick={() => (window.location.hash = "#dashboard")}
+          className="flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
         >
-          ← Dashboard
+          <ArrowLeft className="w-4 h-4" />
+          Dashboard
         </button>
       </div>
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 text-left text-gray-500 uppercase text-xs tracking-wider">
-              <th className="p-3">Name</th>
-              <th className="p-3">Email</th>
-              <th className="p-3">Source</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Assigned</th>
+            <tr className="bg-slate-50 text-left text-slate-500 uppercase text-[11px] tracking-wider border-b border-slate-200">
+              <th className="px-4 py-3 font-medium">Name</th>
+              <th className="px-4 py-3 font-medium">Email</th>
+              <th className="px-4 py-3 font-medium">Source</th>
+              <th className="px-4 py-3 font-medium">Status</th>
+              <th className="px-4 py-3 font-medium">Assigned</th>
+              <th className="px-4 py-3" />
             </tr>
           </thead>
           <tbody>
             {leads.length === 0 && (
-              <tr><td colSpan={5} className="p-6 text-center text-gray-400">No leads yet</td></tr>
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+                  <UserPlus className="w-8 h-8 mx-auto mb-2 text-slate-300" />
+                  No leads yet
+                </td>
+              </tr>
             )}
             {leads.map((l) => (
               <tr
                 key={l.id}
-                className="border-t border-gray-100 hover:bg-gray-50 cursor-pointer"
+                className="border-t border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors"
                 onClick={() => (window.location.hash = `leads/${l.id}`)}
               >
-                <td className="p-3 font-medium text-gray-700">{l.name}</td>
-                <td className="p-3 text-gray-500">{l.email ?? "—"}</td>
-                <td className="p-3 capitalize">{l.source}</td>
-                <td className="p-3">
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                      l.status === "new"
-                        ? "bg-blue-50 text-blue-700"
-                        : l.status === "contacted"
-                          ? "bg-amber-50 text-amber-700"
-                          : l.status === "converted"
-                            ? "bg-green-50 text-green-700"
-                            : "bg-gray-50 text-gray-500"
-                    }`}
-                  >
-                    {l.status}
+                <td className="px-4 py-3.5 font-medium text-slate-800">{l.name}</td>
+                <td className="px-4 py-3.5 text-slate-500">
+                  <span className="flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-slate-400" />
+                    {l.email ?? "—"}
                   </span>
                 </td>
-                <td className="p-3 text-gray-500">{l.assigned_to ? "Assigned" : "Unassigned"}</td>
+                <td className="px-4 py-3.5 capitalize text-slate-600">{l.source}</td>
+                <td className="px-4 py-3.5">
+                  <StatusBadge status={l.status} />
+                </td>
+                <td className="px-4 py-3.5 text-slate-500">{l.assigned_to ? "Assigned" : "Unassigned"}</td>
+                <td className="px-4 py-3.5 text-right">
+                  <ChevronRight className="w-4 h-4 text-slate-300 inline" />
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
+  );
+}
+
+export function StatusBadge({ status }: { status: string }) {
+  const map: Record<string, string> = {
+    new: "bg-blue-50 text-blue-700 ring-blue-200",
+    contacted: "bg-amber-50 text-amber-700 ring-amber-200",
+    qualified: "bg-sky-50 text-sky-700 ring-sky-200",
+    converted: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    lost: "bg-rose-50 text-rose-700 ring-rose-200",
+  };
+  return (
+    <span
+      className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset capitalize ${
+        map[status] ?? "bg-slate-50 text-slate-500 ring-slate-200"
+      }`}
+    >
+      {status}
+    </span>
   );
 }
