@@ -11,6 +11,7 @@ import {
 } from "./crm.js";
 
 import { integrationsRouter } from "./integrations.js";
+import { analyticsRouter } from "./analytics.js";
 
 export const apiRouter = Router();
 
@@ -19,6 +20,7 @@ apiRouter.get("/ping", (_req, res) => {
 });
 
 apiRouter.use("/integrations", integrationsRouter);
+apiRouter.use("/analytics", analyticsRouter);
 
 apiRouter.use("/leads", leadsRouter);
 apiRouter.use("/leads", convertRouter); // /leads/:id/convert
