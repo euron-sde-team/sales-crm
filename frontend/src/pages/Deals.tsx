@@ -6,10 +6,12 @@ export function Deals() {
   const [stages, setStages] = useState<Stage[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const load = () => {
-    api.listDeals().then((d) => setDeals(d.deals));
-    api.listStages().then((d) => setStages(d.stages));
-  };
+  const load = () =>
+    Promise.all([api.listDeals(), api.listStages()])
+      .then(([d, s]) => {
+        setDeals(d.deals);
+        setStages(s.stages);
+      });
 
   useEffect(() => {
     load().finally(() => setLoading(false));
