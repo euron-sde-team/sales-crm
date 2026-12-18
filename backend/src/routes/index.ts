@@ -10,11 +10,15 @@ import {
   usersRouter,
 } from "./crm.js";
 
+import { integrationsRouter } from "./integrations.js";
+
 export const apiRouter = Router();
 
 apiRouter.get("/ping", (_req, res) => {
   res.json({ message: "pong" });
 });
+
+apiRouter.use("/integrations", integrationsRouter);
 
 apiRouter.use("/leads", leadsRouter);
 apiRouter.use("/leads", convertRouter); // /leads/:id/convert
