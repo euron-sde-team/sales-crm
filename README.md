@@ -35,7 +35,7 @@ KPI cards (total leads, new this month, conversion rate, pipeline value), leads 
 
 ### Leads
 
-All captured leads with status badges (new / contacted / converted), source, and assignment.
+All captured leads with colour-coded status badges (new / contacted / qualified / converted / lost), source, and assignment.
 
 ![Leads](docs/screenshots/02-leads.png)
 
